@@ -4,6 +4,8 @@ import * as aesjs from "aes-js";
 import * as SecureStore from "expo-secure-store";
 import "react-native-get-random-values";
 
+const isServer = typeof window === "undefined";
+
 class LargeSecureStore {
   private async _encrypt(key: string, value: string) {
     const encryptionKey = crypto.getRandomValues(new Uint8Array(256 / 8));
@@ -52,9 +54,9 @@ export const supabase = createClient(
   process.env.EXPO_PUBLIC_SUPABASE_KEY!,
   {
     auth: {
-      storage: new LargeSecureStore(),
-      autoRefreshToken: true,
-      persistSession: true,
+      storage: isServer ? undefined : new LargeSecureStore(),
+      autoRefreshToken: !isServer,
+      persistSession: !isServer,
       detectSessionInUrl: false,
     },
   }

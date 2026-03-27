@@ -74,7 +74,10 @@ function RootLayoutNav() {
 export default function RootLayout() {
   return (
     <AuthProvider>
-      <RootLayoutNav />
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <Toaster />   
+        <RootLayoutNav />
+      </GestureHandlerRootView>
     </AuthProvider>
   );
 }
